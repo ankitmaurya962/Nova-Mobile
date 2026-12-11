@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Nova Mobile — discover your next smartphone." />
+  <title>Nova Mobile — Smartphones, made simple</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="announcement">Free delivery on orders over ₹25,000 <span>·</span> Easy 7-day returns</div>
+  <header class="header">
+    <nav class="nav wrap">
+      <a class="logo" href="#"><span class="logo-mark">N</span> nova<span class="logo-light">mobile</span></a>
+      <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#shop">Shop</a><a href="#why-us">Why Nova</a><a href="#footer">Support</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-button" id="searchToggle" aria-label="Search">⌕</button>
+        <button class="cart-button" id="cartOpen" aria-label="Open shopping cart">Bag <span id="cartCount">0</span></button>
+      </div>
+    </nav>
+    <div class="search-wrap wrap" id="searchWrap" hidden>
+      <input id="searchInput" type="search" placeholder="Search phones by name or brand..." />
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner wrap">
+        <div class="hero-copy">
+          <p class="kicker"><span></span> THE SMARTER WAY TO UPGRADE</p>
+          <h1>Find the phone<br>that feels <em>like you.</em></h1>
+          <p class="hero-desc">Big ideas. Brilliant cameras. Battery that keeps up. Find your next favourite phone, all in one place.</p>
+          <a class="button button-dark" href="#shop">Explore phones <span>↗</span></a>
+          <div class="hero-note"><span class="avatars">● ● ●</span> <span>Loved by 10,000+ happy customers</span></div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-orb"></div>
+          <div class="hero-phone phone-back"><div class="camera-set"><i></i><i></i><i></i></div></div>
+          <div class="hero-phone phone-front"><div class="screen-glow"></div><div class="screen-time">09:41</div><div class="screen-caption">A little more<br><b>extraordinary.</b></div></div>
+          <div class="hero-tag">NEW SEASON <b>✳</b></div>
+          <div class="hero-price">Starting at<br><strong>₹14,999</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip wrap">
+      <div><b>✓</b> Genuine products</div><div><b>↗</b> Secure checkout demo</div><div><b>⌁</b> Easy returns</div><div><b>♧</b> Helpful support</div>
+    </section>
+
+    <section class="shop-section wrap" id="shop">
+      <div class="section-heading">
+        <div><p class="kicker">THE COLLECTION</p><h2>Good phones. <em>Great choices.</em></h2></div>
+        <p>Thoughtfully picked devices for every kind of day.</p>
+      </div>
+      <div class="shop-tools">
+        <div class="filters" id="filters">
+          <button class="filter active" data-category="All">All phones</button>
+          <button class="filter" data-category="Apple">Apple</button>
+          <button class="filter" data-category="Samsung">Samsung</button>
+          <button class="filter" data-category="Google">Google</button>
+          <button class="filter" data-category="OnePlus">OnePlus</button>
+        </div>
+        <select id="sortSelect" aria-label="Sort products">
+          <option value="featured">Sort: Featured</option>
+          <option value="low">Price: Low to high</option>
+          <option value="high">Price: High to low</option>
+        </select>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+      <p class="no-results" id="noResults" hidden>No phones match your search. Try another name.</p>
+    </section>
+
+    <section class="promo" id="why-us">
+      <div class="promo-inner wrap">
+        <div><p class="kicker">THE NOVA PROMISE</p><h2>More than a phone.<br><em>A better experience.</em></h2><p>From choosing the right device to getting it home, we keep things simple.</p></div>
+        <div class="promise-list">
+          <div><span>01</span><p><b>Only authentic devices</b><small>Carefully selected products from trusted brands.</small></p></div>
+          <div><span>02</span><p><b>Clear, honest pricing</b><small>No surprise fees at the last step.</small></p></div>
+          <div><span>03</span><p><b>Here when you need us</b><small>Friendly help before and after your purchase.</small></p></div>
+        </div>
+      </div>
+    </section>
+    <section class="newsletter wrap">
+      <div><p class="kicker">THE GOOD STUFF, OCCASIONALLY</p><h2>Get first dibs on <em>what's next.</em></h2></div>
+      <form id="newsletterForm"><input type="email" id="emailInput" placeholder="Your email address" required><button class="button button-dark">Join the list ↗</button></form>
+      <p class="newsletter-message" id="newsletterMessage" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <div class="footer-inner wrap"><a class="logo" href="#"><span class="logo-mark">N</span> nova<span class="logo-light">mobile</span></a><p>Good tech. Good energy. © <span id="year"></span> Nova Mobile.</p><div><a href="#shop">Shop</a><a href="#why-us">About</a><a href="mailto:hello@novamobile.example">Contact</a></div></div>
+    <p class="demo-note">Demo storefront for learning. Orders and payments are not processed.</p>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="drawer-head"><div><p class="kicker">YOUR SELECTION</p><h2>Your bag <span id="drawerCount">(0)</span></h2></div><button class="close-button" id="cartClose" aria-label="Close cart">×</button></div>
+    <div class="cart-items" id="cartItems"><div class="empty-cart">Your bag is taking a little breather.<br>Find something you love.</div></div>
+    <div class="cart-bottom"><div class="subtotal"><span>Subtotal</span><strong id="cartSubtotal">₹0</strong></div><p>Shipping and taxes calculated at checkout.</p><button class="button button-dark checkout-button" id="checkoutButton">Continue to checkout ↗</button><small>Demo only — no real payment will be taken.</small></div>
+  </aside>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
